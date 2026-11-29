@@ -49,7 +49,6 @@ function SignUp() {
   return (
     <AuthLayout
       title="Create Account"
-      subtitle="Create your AI Knowledge Base account"
     >
       {apiError && <Alert severity="error">{apiError}</Alert>}
       <Box component="form" onSubmit={handleSubmit(onSubmit)}>

@@ -29,17 +29,7 @@ function AuthLayout({ title, subtitle, children }) {
             {title}
           </Typography>
 
-          {subtitle && (
-            <Typography
-              variant="body1"
-              color="text.secondary"
-              textAlign="center"
-              mt={1}
-            >
-              {subtitle}
-            </Typography>
-          )}
-
+          
           <Box mt={4}>
             {children}
           </Box>

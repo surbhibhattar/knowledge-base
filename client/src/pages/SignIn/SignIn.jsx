@@ -54,11 +54,12 @@ function SignIn() {
   return (
     <AuthLayout
       title="Welcome Back"
-      subtitle="Sign in to continue"
     >
       <Box component="form" onSubmit={handleSubmit(onSubmit)}>
         <Stack spacing={3}>
-
+           <Alert severity="info">
+            Sign in into your account to access the knowledge base.
+          </Alert>
           {apiError && (
             <Alert severity="error">
               {apiError}
