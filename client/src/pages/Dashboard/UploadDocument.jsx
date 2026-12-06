@@ -10,9 +10,10 @@ import {
 } from "@mui/material";
 import {
   CloudUploadOutlined,
-  DeleteOutline,
   PictureAsPdfOutlined,
+  DeleteOutlineOutlined
 } from "@mui/icons-material";
+
 
 const MAX_FILE_SIZE = 10 * 1024 * 1024;
 const MAX_FILE_SIZE_LABEL = "10 MB";
@@ -141,25 +142,32 @@ function UploadDocument() {
         <Typography variant="h6" fontWeight={650} color="#19283E" gutterBottom>
           Drag and drop your PDF files here
         </Typography>
-        <Typography variant="body2" color="text.secondary" mb={2.5}>
+        <Typography variant="body2" color="text.secondary" mb={3.5}>
           or choose files from your device
         </Typography>
+        <Box sx={
+          {
+            mt: 2,
+            mb: 2
+          }
+        }>
+          <Button
+            variant="contained"
+            onClick={() => inputRef.current?.click()}
+            startIcon={<CloudUploadOutlined />}
+            sx={{
+              px: 3,
+              py: 1.1,
+              borderRadius: 2,
+              textTransform: "none",
+              bgcolor: "#2F80ED",
+              "&:hover": { bgcolor: "#246BC9" },
+            }}
+          >
+            Browse files
+          </Button>
+        </Box>
 
-        <Button
-          variant="contained"
-          onClick={() => inputRef.current?.click()}
-          startIcon={<CloudUploadOutlined />}
-          sx={{
-            px: 3,
-            py: 1.1,
-            borderRadius: 2,
-            textTransform: "none",
-            bgcolor: "#2F80ED",
-            "&:hover": { bgcolor: "#246BC9" },
-          }}
-        >
-          Browse files
-        </Button>
         <input
           ref={inputRef}
           type="file"
@@ -188,18 +196,28 @@ function UploadDocument() {
       <Box>
         <Stack
           direction="row"
-          alignItems="center"
+          alignItems="baseline"
           justifyContent="space-between"
           mb={1.5}
+          style={{alignItems: "center", justifyContent: "space-between"}}
         >
-          <Typography variant="h6" fontWeight={650} color="#19283E">
+          <Typography
+            component="span"
+            variant="h6"
+            fontWeight={650}
+            color="#19283E"
+          >
             Selected files
           </Typography>
-          <Typography variant="body2" color="text.secondary">
+
+          <Typography
+            component="span"
+            variant="body2"
+            color="text.secondary"
+          >
             {files.length} {files.length === 1 ? "file" : "files"}
           </Typography>
         </Stack>
-
         {files.length === 0 ? (
           <Paper
             elevation={0}
@@ -245,7 +263,7 @@ function UploadDocument() {
                   onClick={() => removeFile(file)}
                   size="small"
                 >
-                  <DeleteOutline />
+                  <DeleteOutlineOutlined />
                 </IconButton>
               </Paper>
             ))}

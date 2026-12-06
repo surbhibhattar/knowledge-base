@@ -1,7 +1,7 @@
 require("dotenv").config();
 const express = require("express");
 const cors = require("cors");
-const authRouter = require("./routes/auth.route");
+const authRouter = require("./routes/auth.routes");
 const connectDB  = require("./database/connection");
 
 const app = express();
