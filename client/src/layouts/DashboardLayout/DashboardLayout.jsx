@@ -12,8 +12,6 @@ import {
 import { useTheme } from "@mui/material/styles";
 import {
   Menu as MenuIcon,
-  ChevronLeft,
-  ChevronRight,
 } from "@mui/icons-material";
 import { Outlet } from "react-router-dom";
 import Sidebar from "./Sidebar";
